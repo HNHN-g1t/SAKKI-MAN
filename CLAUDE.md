@@ -19,7 +19,7 @@ main に push すると、Vercel（`vercel.json`）と GitHub Actions（`.github
 - 確率・集計など数値が絡むものは、必ずコードを実行して結果を出す（暗算・推定で答えない）。
 - 変更したら README.md「最近の変更」の先頭に `日付 Claude：内容` を1行足す。
 - 検証が通ったら main に push まで済ませる（スマホで見られないと終わっていない）。
-- **デザインの好み・却下・こだわりが新しく出たら、ME リポジトリ（https://github.com/HNHN-g1t/ME）に書き足して push する。** このアプリ（日本地図タップドリルなど）固有のことは「サッ記マンのデザイン趣向.md」、ほかのアプリにも通じることは「アプリの基本設計思想.md」に一般化して書き、その「更新履歴」に1行足す。画面やデザインの作業の前には、その2つを先に読む。このリポジトリにはデザインの好みを新しく書かない（README の「設計思想とデザインの趣向」は前からあるまとめ。新しいことは ME へ）
+- **デザインの好み・却下・こだわりが新しく出たら、ME リポジトリ（https://github.com/HNHN-g1t/ME）に書き足して push する。** このアプリ（日本地図タップドリルなど）固有のことは「サッ記マンのデザイン趣向.md」、ほかのアプリにも通じることは「アプリの基本設計思想.md」に一般化して書き、その「更新履歴」に1行足す。画面やデザインの作業の前には、その2つを先に読む。このリポジトリにはデザインの好みを新しく書かない（README は ME へのリンクだけ）
 
 ## 日本地図タップクイズ（apps/japan-map-quiz）
 
@@ -34,6 +34,7 @@ main に push すると、Vercel（`vercel.json`）と GitHub Actions（`.github
 
 - ビルドした `index.html` も必ずコミットする。忘れると Actions の「ビルド忘れチェック」で公開が止まる
 - 検証: ビルド → ブラウザで index.html を開き、HANDOFF.md「動作確認」の観点（県48要素・375px幅・沖縄の切り替え・目ボタン・コンソールエラーなし）を見る
+- 作り方の決まり：画面とプログラムは1つの HTML ファイル（`src/template.html` → `tools/build.py` で `index.html`）。BGM だけ別ファイル（`bgm/` の mp3 2曲）。JavaScript のライブラリは使わない（文字は Google Fonts）。記録は端末の中（localStorage）に自動保存し、古い記録は形が変わっても引きつぐ。DBG のお試し記録と本当の記録はまぜない。色は `:root` とダークの2か所の変数でだけ決め、文字と背景のくらべやすさは `tools/contrast.py` で確かめる
 - 確認テスト: `node apps/japan-map-quiz/tools/check.js`（全問題を正解・不正解で答える・4択の選択肢・禁則・やり直し。320/375px）。push すると GitHub Actions（`.github/workflows/check.yml`）でも走る
 
 ## 3D日本地図
