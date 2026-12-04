@@ -2956,7 +2956,7 @@ function answerChoice(j) {
   if (q.chart) { showChart(q.chart, true); pathEl[q.prefs[0]].classList.add("sel"); toFront(q.prefs[0]);
     if (!ok) setupCompare(CLIMATE_CITIES.find(x => x.name === pick[0])); }
   // 4択の解説は答えの名前とよみのくり返しなので、右の枠には出さない（県の補足 GEO_NOTES だけ出す）
-  const ans = q.choices[0];
+  const ans = q.choices.find(c => c[0] === q.correct) || [q.correct, ""];   // 正解の選択肢（1番目とはかぎらない。海流の問題などは決まった順で作るため）
   // 国宝・世界遺産は、答えのあと選択肢をしまい、横いっぱいに名前と解説（3文まで）を出す
   // 解説が名前のくり返しだけでないとき（歴史の場所・地形・公害・工業都市なども）は、答えのあと選択肢をしまい、横いっぱいに名前と解説を出す（2026-11-22）
   // 解説の頭の「名前（よみ）：」「名前：」は見出しとかぶるので取る。雨温図（q.chart）は今までどおり

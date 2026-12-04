@@ -1,7 +1,7 @@
 // 日本地図タップドリルの確認テスト（2026-11-22）
 //   node apps/japan-map-quiz/tools/check.js     （Playwright の Chromium が必要）
 // 1. 全コース・全ステージの全問題を、正解・不正解の両方で答えてみて、ページのエラーが出ないか
-// 2. 4択の問題：選択肢が4つ・重ならない・正解がふくまれる
+// 2. 4択の問題：選択肢が4つ・重ならない・正解がふくまれる。答えのあとに出す正解の名前が本当の正解と同じ
 // 3. 禁則と改行の位置：解説・問題文は折れ目（wbr）・句読点のあと・強調した言葉の前でしか改行しない、はみ出さない。
 //    禁則：問題文・選択肢・正誤・解説で、行の終わりに「（『【、行の頭に、。」）』】！？が来ないか（幅 320px と 375px）
 // 4. ランダムのステージで「まちがえた問題だけもう一回」が同じ問題を出すか
@@ -64,6 +64,10 @@ const URL = "file://" + path.resolve(__dirname, "..", "index.html");
             const names = q.choices.map(x => x[0]);
             if (names.length < 2 || new Set(names).size !== names.length || !names.includes(q.correct)) bad.push(`選択肢 ${c.id}:${q.key}: ${names.join("/")}`);
             answerChoice(q.order.findIndex(o => ok ? o[0] === q.correct : o[0] !== q.correct));
+            // 答えのあとに出す正解の名前が、本当の正解と同じか
+            const shown = document.querySelector(".fb em.ans");
+            const shownName = shown ? (() => { const k = shown.cloneNode(true); k.querySelectorAll("rt").forEach(r => r.remove()); return k.textContent.replace(/\s/g, ""); })() : "";
+            if (shownName !== q.correct.replace(/\s/g, "")) bad.push(`正解の表示ちがい ${c.id}:${q.key}: 正解=${q.correct} 表示=${shownName}`);
           } else {
             const wrong = PREFS.find(x => !q.answers.includes(x.code) && quiz.inArea.has(x.code));
             handleTap(ok || !wrong ? q.answers[0] : wrong.code);
